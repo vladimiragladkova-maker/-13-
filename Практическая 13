@@ -1,0 +1,106 @@
+#include <iostream>
+using namespace std;
+int main() {
+	setlocale(0, "");
+	int number;
+	char material;
+	int gorizontalnaya_verticalnaya;
+	int zapolnenniy_pustoy;
+	int lenght;
+	int size;
+	int j = 1;
+	int i = 1;
+	cout << "[ + ] Программа - “Геометрические фигуры”" << endl << endl << "[ 1 ] Линия" << endl << "[ 2 ] Квадрат" << endl << "[ + ] Выберите фигуру: ";
+	cin >> number;
+	if (number == 1)
+	{
+		cout << endl << "[ + ] Фигура: “Линия”" << endl << endl << "[ 1 ] Горизонтальная" << endl << "[ 2 ] Вертикальная" << endl << "[ + ] Выберите тип: ";
+		cin >> gorizontalnaya_verticalnaya;
+		cout << "[ + ] Длина линии: ";
+		cin >> lenght;
+		cout << "[ + ] Текстура линии: ";
+		cin >> material;
+		cout << endl;
+		if (gorizontalnaya_verticalnaya == 1)
+		{
+			while (i <= lenght)
+			{
+				cout << material;
+				i = i + 1;
+			}
+		}
+		else if (gorizontalnaya_verticalnaya == 2)
+		{
+			while (i <= lenght)
+			{
+				cout << material << endl;
+				i = i + 1;
+			}
+		}
+		cout << endl;
+	}
+	else if (number == 2)
+	{
+		cout << endl << "[ + ] Фигура: “Квадрат”" << endl << endl << "[ 1 ] Заполненный" << endl << "[ 2 ] Пустой" << endl << "[ + ] Выберите тип: ";
+		cin >> zapolnenniy_pustoy;
+		cout << "[ + ] Размер: ";
+		cin >> size;
+		cout << "[ + ] Текстура: ";
+		cin >> material;
+		cout << endl;
+		if (zapolnenniy_pustoy == 1)
+		{
+			while (j <= size)
+			{
+				i = 1;
+				while (i <= size)
+				{
+					cout << material << " ";
+					i = i + 1;
+				}
+				cout << endl;
+				j = j + 1;
+			}
+		}
+		else if (zapolnenniy_pustoy == 2)
+		{
+			while (j <= size)
+			{
+				i = 1;
+				if (j == 1)
+				{
+					while (i <= size)
+					{
+						cout << material << " ";
+						i = i + 1;
+					}
+				}
+				else if (j == size)
+				{
+					while (i <= size)
+					{
+						cout << material << " ";
+						i = i + 1;
+					}
+				}
+				i = 1;
+				if (size != 1 and j != 1 and j != size)
+				{
+					cout << material;
+					while (i <= size * 2 - 3)
+					{
+						cout << " ";
+						i = i + 1;
+					}
+					cout << material;
+				}
+				cout << endl;
+				j = j + 1;
+			}
+		}
+	}
+	
+	cout << endl;
+
+	return 0;
+}
